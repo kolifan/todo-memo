@@ -1,27 +1,19 @@
 import './App.css';
 import {useState} from "react";
 import Task from "./components/Task.tsx";
+import {useCallback} from "react";
+import {deleteByIndex, addByIndex, ediByIndex} from "./utils/constants.ts";
 
 const App = () => {
     const [tasks, setTasks] = useState<string[]>([]);
 
     console.log(`App rendered`)
 
-    const deleteTask = (index: number) => {
-        const newTasks = [...tasks];
-        newTasks.splice(index, 1);
-        setTasks(newTasks);
-    }
+    const deleteTask = useCallback((index: number) => setTasks(deleteByIndex(index)), []);
 
-    const ediTask = (index: number, text: string) => {
-        const newTasks = [...tasks];
-        newTasks[index] = text;
-        setTasks(newTasks);
-    }
+    const ediTask = useCallback((index: number, text: string) => setTasks(ediByIndex(index, text)), []);
 
-    const addTask = () => {
-        setTasks([...tasks, 'New task']);
-    }
+    const addTask = useCallback(() => setTasks(addByIndex('New task')), []);
 
     return (
         <div className={'field'}>
